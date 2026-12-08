@@ -1,8 +1,31 @@
 import { Github, Linkedin, Mail } from 'lucide-react';
+import BlueBallEyes from './BlueBallEyes';
+import { useEffect, useRef } from 'react';
 
 const Footer = () => {
+  const peekRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const peek = peekRef.current;
+    if (!peek) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const updateMotion = () => { peek.dataset.popReady = String(!preference.matches); };
+    updateMotion();
+    const observer = new IntersectionObserver(([entry]) => {
+      peek.dataset.popped = String(entry.isIntersecting);
+    }, { threshold: .12 });
+    observer.observe(peek);
+    preference.addEventListener('change', updateMotion);
+    return () => {
+      observer.disconnect(); preference.removeEventListener('change', updateMotion);
+      delete peek.dataset.popReady; delete peek.dataset.popped;
+    };
+  }, []);
   return (
     <footer className="bg-black border-t border-white/10 text-white">
+
+      <div ref={peekRef} className="footer-ball-peek" aria-hidden="true">
+        <div className="footer-blue-ball"><BlueBallEyes /></div>
+      </div>
 
       <div className="max-w-7xl mx-auto px-6 py-10">
 

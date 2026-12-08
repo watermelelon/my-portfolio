@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+  <defs>
+    <linearGradient id="rim">
+      <stop stop-color="#bb6a5d" />
+      <stop offset=".3" stop-color="#653c3c" />
+      <stop offset=".55" stop-color="#a84f45" />
+      <stop offset=".82" stop-color="#ca7560" />
+      <stop offset="1" stop-color="#8b5048" />
+    </linearGradient>
+    <linearGradient id="body" x2="0" y2="1">
+      <stop stop-color="#162139" />
+      <stop offset="1" stop-color="#090f1e" />
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#354d70" />
+      <stop offset="1" stop-color="#111d31" />
+    </linearGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#ffd298" stop-opacity=".25" />
+      <stop offset="1" stop-color="#ffd298" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="head-glow">
+      <stop offset="0" stop-color="#ffd597" stop-opacity=".62" />
+      <stop offset=".35" stop-color="#ffd597" stop-opacity=".28" />
+      <stop offset="1" stop-color="#ffd597" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="tail-glow">
+      <stop offset="0" stop-color="#eb6046" stop-opacity=".62" />
+      <stop offset=".35" stop-color="#eb6046" stop-opacity=".28" />
+      <stop offset="1" stop-color="#eb6046" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <path d="m1070 222 130-22v72l-130-21Z" fill="url(#beam)" />
+  <g id="sedan">
+    <path d="m20 219 183-23 151-123 335 1 185 123 245 20 35 63v40H12Z" fill="url(#body)" stroke="url(#rim)" stroke-width="5" />
+    <path d="m203 196 151-123 335 1 185 123 200 17" fill="none" stroke="url(#rim)" stroke-width="18" opacity=".17" />
+    <path d="m203 196 151-123 335 1 185 123 200 17" fill="none" stroke="url(#rim)" stroke-width="5" />
+    <path d="m227 195 135-106h128l-11 106Zm282-106h169l151 106H500Z" fill="url(#glass)" stroke="#101a2c" stroke-width="6" />
+    <path d="m366 95h116m34 0h158" stroke="url(#rim)" stroke-width="4" opacity=".7" />
+    <path d="M367 68h302" stroke="url(#rim)" stroke-width="4" />
+    <path d="M382 77h119m35 0h113" stroke="url(#rim)" stroke-width="9" opacity=".32" />
+    <path d="M69 222l996-1" stroke="url(#rim)" stroke-width="4" opacity=".6" />
+    <rect x="1058" y="227" width="59" height="23" rx="3" fill="#e1bc88" opacity=".65" />
+    <rect x="25" y="228" width="31" height="25" fill="#eb5556" opacity=".75" />
+    <path d="M80 218 Q570 206 1030 220" fill="none" stroke="#d5ad85" stroke-width="4" opacity=".15" />
+    <ellipse cx="1050" cy="241" rx="85" ry="43" fill="url(#head-glow)" />
+    <ellipse cx="42" cy="241" rx="65" ry="43" fill="url(#tail-glow)" />
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "status": "layout locked",
+  "framing": "../images/store-layers/framing.css",
+  "viewports": [
+    {
+      "name": "desktop",
+      "viewport": [
+        1440,
+        900
+      ],
+      "world": {
+        "width": 1221,
+        "height": 740
+      },
+      "shop": {
+        "x": 1433.453125,
+        "y": 273.796875,
+        "width": 820.5,
+        "height": 355.203125
+      },
+      "opening": {
+        "x": 1766.3125,
+        "y": 412.6875,
+        "width": 154.765625,
+        "height": 134.078125
+      }
+    },
+    {
+      "name": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "world": {
+        "width": 382,
+        "height": 466
+      },
+      "shop": {
+        "x": 408.734375,
+        "y": 163.09375,
+        "width": 328.515625,
+        "height": 247
+      },
+      "opening": {
+        "x": 536.375,
+        "y": 249.375,
+        "width": 73.21875,
+        "height": 101.09375
+      }
+    }
+  ],
+  "transition": {
+    "grayboxPreview": "/?store-preview=graybox",
+    "durationMs": 1100,
+    "returningMs": 400,
+    "openingFraction": 0.2,
+    "streetScale": 1,
+    "peakLightOpacity": 0.8,
+    "skip": "Escape or Skip transition",
+    "motion": "Pause motion and prefers-reduced-motion bypass animation"
+  }
+}

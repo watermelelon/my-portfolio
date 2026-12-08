@@ -1,0 +1,39 @@
+{
+  "label": "flattened",
+  "viewport": [
+    1440,
+    900
+  ],
+  "cpuThrottle": 4,
+  "durationMs": 2400,
+  "landed": true,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "frames": 143,
+  "medianFrameMs": 16.7,
+  "p95FrameMs": 16.8,
+  "maxFrameMs": 66.8,
+  "framesOver50Ms": 1,
+  "eventStats": {
+    "scripting": {
+      "count": 582,
+      "eventDurationMs": 270.61,
+      "longestMs": 23.6
+    },
+    "layout": {
+      "count": 156,
+      "eventDurationMs": 210.92,
+      "longestMs": 14.66
+    },
+    "paint": {
+      "count": 316,
+      "eventDurationMs": 261.88,
+      "longestMs": 12.24
+    },
+    "raster": {
+      "count": 88,
+      "eventDurationMs": 15.31,
+      "longestMs": 3.56
+    }
+  },
+  "caveat": "Trace event durations can overlap across threads and nested calls. They are not exclusive main-thread totals. Headless desktop with 4x CPU throttling is not an Android hardware measurement."
+}

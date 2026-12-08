@@ -1,0 +1,21 @@
+.store-interior-arrival {
+  position: relative;
+  height: 100svh;
+  margin-top: -100svh;
+  background: #302a24;
+}
+.store-interior-arrival:focus { outline: none; }
+.store-interior-room { position: relative; width: 100%; height: 100%; overflow: hidden; background: #302a24; container-type: size; }
+.store-interior-room > div { position: absolute; inset: 0; }
+.store-interior-room__ceiling { background: linear-gradient(#211f20, #524232); clip-path: polygon(0 0, 100% 0, 72% 26%, 28% 26%); }
+.store-interior-room__wall--left { background: linear-gradient(90deg, #302e29, #746047); clip-path: polygon(0 0, 28% 26%, 28% 69%, 0 100%); }
+.store-interior-room__wall--right { background: linear-gradient(90deg, #80684c, #37332c); clip-path: polygon(100% 0, 72% 26%, 72% 69%, 100% 100%); }
+.store-interior-room > .store-interior-room__back { inset: 26% 28% 31%; background: radial-gradient(ellipse at 50% 15%, #c0a075, #897254 60%, #766249); border-bottom: 8px solid #534632; }
+.store-interior-room__floor { background: linear-gradient(#886c49, #473b2d); clip-path: polygon(28% 69%, 72% 69%, 100% 100%, 0 100%); }
+@media (max-width: 640px) {
+  .store-interior-room__ceiling { clip-path: polygon(0 0, 100% 0, 79% 29%, 21% 29%); }
+  .store-interior-room__wall--left { clip-path: polygon(0 0, 21% 29%, 21% 67%, 0 100%); }
+  .store-interior-room__wall--right { clip-path: polygon(100% 0, 79% 29%, 79% 67%, 100% 100%); }
+  .store-interior-room > .store-interior-room__back { inset: 29% 21% 33%; }
+  .store-interior-room__floor { clip-path: polygon(21% 67%, 79% 67%, 100% 100%, 0 100%); }
+}

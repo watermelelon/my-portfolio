@@ -1,0 +1,18 @@
+[
+  {
+    "phase": "early",
+    "carX": 118.68798828125,
+    "reflectionX": -178.692,
+    "opacity": 0.56,
+    "carState": "running",
+    "reflectionState": "running"
+  },
+  {
+    "phase": "late",
+    "carX": 1048.574462890625,
+    "reflectionX": 97.6424,
+    "opacity": 0.56,
+    "carState": "running",
+    "reflectionState": "running"
+  }
+]

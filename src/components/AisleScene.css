@@ -1,0 +1,45 @@
+.store-aisle { position: relative; width: 100%; height: 100%; overflow: hidden; background: #241e1b; }
+.aisle-layer { position: absolute; inset: 0; pointer-events: none; }
+.aisle-layer picture, .aisle-layer img { display: block; width: 100%; height: 100%; }
+/* Stretch normalized coordinates together: all rays still meet 50% / 45%. */
+.aisle-layer img { object-fit: fill; }
+.aisle-arrival-wall { position: relative; width: 100%; height: 100%; overflow: hidden; color: #ffe2ae; background: #2c2822; }
+.aisle-arrival-wall::before { content: ""; position: absolute; inset: 0; pointer-events: none; border: clamp(12px, 2vw, 32px) solid #40372b; box-shadow: inset 0 0 0 1px #7c6545; }
+.aisle-arrival-wall__content { position: relative; display: flex; flex-direction: column; justify-content: center; width: min(1060px, 80%); height: 100%; margin: auto; padding-block: 75px 32px; }
+.aisle-arrival-wall__eyebrow { margin: 0 0 12px; color: #c4a879; font: 500 11px/1.4 'Bricolage Grotesque', sans-serif; letter-spacing: .15em; text-transform: uppercase; }
+.aisle-arrival-wall h2, .aisle-arrival-wall__title { margin: 0; font: 500 clamp(36px, 6vw, 86px)/1.05 'Bricolage Grotesque', sans-serif; letter-spacing: -.05em; }
+.aisle-arrival-wall em { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+.aisle-arrival-wall__intro { margin: 16px 0 0; color: #d2c2a5; font-size: 14px; line-height: 1.5; }
+.aisle-arrival-wall__sleeves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 42px); margin-top: clamp(22px, 4vh, 42px); padding-bottom: 16px; border-bottom: 10px solid #8d6a41; box-shadow: 0 7px #191c19; }
+.aisle-arrival-wall__sleeves > * { min-width: 0; color: inherit; text-decoration: none; }
+.aisle-arrival-wall__placeholder { position: relative; display: grid; place-items: center; width: 100%; max-height: 31svh; aspect-ratio: 1; background: #626b67; border: 6px solid #cbc2aa; box-shadow: 4px 6px #171e1c66; }
+.aisle-arrival-wall__sleeves > :nth-child(2) .aisle-arrival-wall__placeholder { background: #8b6850; }
+.aisle-arrival-wall__sleeves > :nth-child(3) .aisle-arrival-wall__placeholder { background: #91815c; }
+.aisle-arrival-wall__placeholder i { position: absolute; width: 63%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #e4d6af66; background: #222927; }
+.aisle-arrival-wall__placeholder b { position: relative; display: grid; place-items: center; width: 23%; aspect-ratio: 1; border-radius: 50%; background: #ccb68e; color: #30372f; font: 500 clamp(11px, 1.5vw, 20px)/1 sans-serif; }
+.aisle-arrival-wall__caption { display: block; margin-top: 12px; color: #e1d2b6; font-size: clamp(10px, 1.1vw, 14px); line-height: 1.4; }
+.aisle-arrival-wall__sleeves a:hover .aisle-arrival-wall__placeholder { border-color: #ffe2ae; }
+.aisle-arrival-wall__sleeves a:focus-visible { outline: 3px solid #ffe2ae; outline-offset: 6px; }
+.aisle-arrival-wall__note { margin: 28px 0 0; color: #c5ad85; font-size: 12px; }
+.aisle-arrival-wall__note span { margin-left: 12px; }
+.aisle-guide { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent calc(50% - .5px), #9fe8e7 calc(50% - .5px), #9fe8e7 calc(50% + .5px), transparent calc(50% + .5px)), linear-gradient(transparent calc(45% - .5px), #9fe8e7 calc(45% - .5px), #9fe8e7 calc(45% + .5px), transparent calc(45% + .5px)); }
+.aisle-guide span { position: absolute; left: calc(50% + 12px); top: calc(45% + 12px); padding: 6px; color: #192a2c; background: #a5e9e4; font: 12px/1.3 monospace; }
+@media (max-width: 640px) {
+  .aisle-arrival-wall__content { width: 80%; padding-block: 100px 32px; }
+  .aisle-arrival-wall h2, .aisle-arrival-wall__title { font-size: clamp(36px, 10vw, 64px); }
+  .aisle-arrival-wall__intro { font-size: 12px; }
+  .aisle-arrival-wall__sleeves { gap: 9px; margin-top: 40px; border-bottom-width: 8px; }
+  .aisle-arrival-wall__placeholder { border-width: 3px; }
+  .aisle-arrival-wall__caption { font-size: 10px; }
+  .aisle-arrival-wall__note { font-size: 11px; margin-top: 24px; }
+}
+@media (max-height: 500px) and (min-width: 641px) {
+  .aisle-arrival-wall__content { padding-block: 48px 16px; }
+  .aisle-arrival-wall h2, .aisle-arrival-wall__title { font-size: 34px; }
+  .aisle-arrival-wall__eyebrow { margin-bottom: 5px; font-size: 9px; }
+  .aisle-arrival-wall__intro { margin-top: 8px; font-size: 11px; }
+  .aisle-arrival-wall__sleeves { width: 65%; margin-top: 14px; gap: 22px; }
+  .aisle-arrival-wall__placeholder { max-height: 25svh; }
+  .aisle-arrival-wall__caption { font-size: 9px; margin-top: 5px; }
+  .aisle-arrival-wall__note { margin-top: 12px; font-size: 10px; }
+}

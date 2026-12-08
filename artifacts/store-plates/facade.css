@@ -1,0 +1,54 @@
+/* Baked into the facade; these wide halos cost no live blur or shadow passes. */
+@font-face {
+  font-family: 'Permanent Marker';
+  src: url('/fonts/PermanentMarker-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.shop-open {
+  color: #fff2fc;
+  background: #2b1934;
+  border-color: #ffa8dc;
+  text-shadow: 0 0 .15cqw #fff1fc, 0 0 .4cqw #ff8bd2, 0 0 .85cqw #ff21a1, 0 0 1.6cqw #ff168f;
+  box-shadow: inset 0 0 .5cqw #ff3b9a70, 0 0 .4cqw #ff77c7c0, 0 0 1cqw #ff2b9a90, 0 0 2cqw #ff168f60;
+}
+
+.shop-sandwich-board strong { margin: .9cqw 0 .65cqw; }
+.shop-sandwich-board strong span { display: block; }
+.shop-sandwich-board__new { margin-top: .55cqw; font-size: 1.3cqw; line-height: 1.05; }
+
+/* Colored light is painted into the surfaces, before the haze plates. */
+.vinyl-shop { background-image: radial-gradient(ellipse at 45% 0, #ba48366b, transparent 58%); }
+.vinyl-shop__roof { background: linear-gradient(#a54c3e, #663b32 32%, #2c4036 85%); border-top-color: #dd7657; box-shadow: 0 0 1cqw #e86d4633; }
+.vinyl-shop__roof::before { background: linear-gradient(90deg, #8a514a, #b26755 47%, #705548); }
+.street-neighbor--left { background-image: radial-gradient(ellipse at 72% 43%, #427ada70, transparent 72%), url('/images/store-brick.svg'); background-size: auto, 90px 40px; }
+.street-neighbor--left::after { border-right-color: #617da2; background-image: linear-gradient(90deg, transparent 50%, #7194de25); }
+.record-store__cables > g:last-child { display: none; }
+.street-neighbor--right .street-graffiti { display: none; }
+.shop-window__tagline { padding: .3cqw .4cqw; background: linear-gradient(95deg, #14271ff5, #14271fe8 84%, #14271f55); text-shadow: 0 1px 2px #102018; }
+.street-tree > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.street-tree--right > img { transform: scaleX(-1); }
+
+/* Varied ground floors and a modest warm counterpart to the left-hand blue. */
+.street-neighbor--left .street-neighbor__shutter { height: 18%; }
+.street-neighbor--far-left .street-neighbor__shutter { height: 23%; }
+.street-neighbor--far-right .street-neighbor__shutter { height: 31%; background-size: 100% 13px; }
+.street-neighbor--right { background-image: radial-gradient(ellipse at 75% 46%, #bc513a50, transparent 62%), url('/images/store-weathering.svg'); background-size: auto, 130px 260px; }
+.neighbor-neon { position: absolute; z-index: 3; right: 8%; top: 41%; padding: .35cqw .65cqw; color: #ffe1ca; background: #35252b; border: 1px solid #ffb18e; border-radius: .2cqw; font-family: monospace; font-size: 1.9cqw; letter-spacing: .15em; text-shadow: 0 0 .12cqw #fff2dc, 0 0 .5cqw #ff6448, 0 0 1.3cqw #ff482a; box-shadow: 0 0 1.4cqw #f65f3c55; transform: rotate(-2deg); }
+.street-neighbor--right .street-neighbor__shutter { height: 24%; display: grid; grid-template-columns: 1.2fr .7fr; gap: .7cqw; padding: .8cqw; background: #2b3336; border-color: #51544d; }
+.neighbor-lit-window { position: relative; overflow: hidden; background: linear-gradient(#a57b42, #604d35 76%); border: .25cqw solid #67634d; box-shadow: 0 0 1.2cqw #dba15a28; }
+.neighbor-lit-window::before { content: ''; position: absolute; inset: 35% 8% 12%; background: repeating-linear-gradient(0deg, transparent 0 27%, #302f2866 28% 33%), repeating-linear-gradient(90deg, #3a3c3155 0 15%, transparent 15% 23%); }
+.neighbor-lit-window::after { content: 'REPAIRS'; position: absolute; top: 12%; width: 100%; text-align: center; color: #dfc389; font: 600 .9cqw sans-serif; letter-spacing: .08em; }
+.neighbor-side-door { position: relative; background: linear-gradient(#766045 0 20%, #212d34 22%); border: .25cqw solid #575c56; box-shadow: inset .3cqw 0 #101d2755; }
+.neighbor-side-door::after { content: ''; position: absolute; right: 10%; top: 55%; width: .15cqw; height: 1.1cqw; background: #a58d61; }
+.neighbor-side-door span { position: absolute; top: 4%; width: 100%; text-align: center; color: #e1c89b; font-size: .8cqw; }
+.neighbor-poster { position: absolute; z-index: 2; bottom: 3%; left: 6%; padding: .5cqw .4cqw; background: #b79f73; color: #343e35; font: .7cqw/1.2 sans-serif; text-align: center; transform: rotate(-5deg); border: 1px solid #766b56; }
+.neighbor-poster strong { display: block; font-size: 1.25cqw; }
+.neighbor-poster small { font-size: .55cqw; }
+
+@media (max-width: 640px) {
+  .shop-sandwich-board strong { margin: 1.1cqw 0; }
+  .shop-sandwich-board__new { margin-top: .9cqw; font-size: 2.6cqw; }
+}

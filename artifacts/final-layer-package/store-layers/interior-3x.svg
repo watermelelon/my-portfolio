@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2700" viewBox="0 0 600 900">
+<defs>
+ <radialGradient id="light"><stop stop-color="#fff0be"/><stop offset=".55" stop-color="#e2a552"/><stop offset="1" stop-color="#51452f"/></radialGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#98683d"/><stop offset="1" stop-color="#d49a5b"/></linearGradient>
+ <pattern id="records" width="47" height="130" patternUnits="userSpaceOnUse"><rect width="47" height="130" fill="#70503a"/><path d="M4 14v95m8-91v89m10-101v105m11-94v91m8-98v105" stroke="#b28757" stroke-width="6"/><path d="M17 23v78" stroke="#435950" stroke-width="6"/></pattern>
+ <filter id="paper"><feTurbulence baseFrequency=".65" numOctaves="3" seed="14"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".12"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+</defs>
+<g id="room" filter="url(#paper)">
+ <rect width="600" height="900" fill="#283c32"/>
+ <path d="M0 0h600L435 170H165Z" fill="#31463a"/>
+ <path d="M0 0 165 170v420L0 900Z" fill="#675438"/><path d="M600 0 435 170v420l165 310Z" fill="#574b34"/>
+ <rect x="165" y="170" width="270" height="440" fill="url(#light)"/>
+ <path d="M0 900 165 590h270l165 310Z" fill="url(#floor)"/>
+ <g stroke="#765437" stroke-width="3"><path d="m165 590-105 310m160-310L180 900m100-310v310m55-310 35 310m20-310 100 310M125 670h350M85 750h430M40 835h520"/></g>
+ <g id="left-shelves"><path d="m18 120 124 82v377L18 785Z" fill="#273d34" stroke="#a9814e" stroke-width="8"/>
+ <path d="m29 157 104 67v105L29 303Zm0 194 104 8v105L29 518Zm0 224 104-70v85L29 720Z" fill="url(#records)"/>
+ <path d="m18 316 125 30m-125 190 125-58" stroke="#ba915b" stroke-width="11"/></g>
+ <g id="right-shelves"><path d="m582 120-124 82v377l124 206Z" fill="#273d34" stroke="#a9814e" stroke-width="8"/>
+ <path d="m571 157-104 67v105l104-26Zm0 194-104 8v105l104 54Zm0 224-104-70v85l104 130Z" fill="url(#records)"/>
+ <path d="m582 316-125 30m125 190-125-58" stroke="#ba915b" stroke-width="11"/></g>
+ <g id="back-wall"><rect x="197" y="255" width="66" height="85" fill="#496252" stroke="#e6ba70" stroke-width="5"/><circle cx="230" cy="295" r="24" fill="#263b30"/><circle cx="230" cy="295" r="8" fill="#cf9853"/>
+ <rect x="325" y="264" width="70" height="94" fill="#a26640" stroke="#e6ba70" stroke-width="5"/><path d="m335 337 25-51 26 51" fill="#d6b57c"/>
+ <rect x="183" y="427" width="235" height="22" fill="#8a623d"/><rect x="192" y="449" width="216" height="127" fill="#4e5339"/><path d="M202 490h195m-195 41h195" stroke="#938257" stroke-width="3"/></g>
+ <g id="hanging-lamp"><path d="M300 0v169" stroke="#22362c" stroke-width="6"/><ellipse cx="300" cy="209" rx="106" ry="125" fill="#ffe3a3" opacity=".1"/><path d="m245 188 33-28h44l33 28Z" fill="#344b37"/><ellipse cx="300" cy="190" rx="55" ry="9" fill="#ffdb83"/><ellipse cx="300" cy="193" rx="23" ry="6" fill="#fff1bc"/></g>
+ <g id="foreground-crates"><path d="m111 690 88-47 79 49v98l-167 72Z" fill="#8c6039" stroke="#cca16a" stroke-width="5"/><path d="m120 692 76-35 68 36-74 38Z" fill="#293d32"/><path d="m135 682 30-51 38 34 27-16 20 39" fill="none" stroke="#c3a06b" stroke-width="13"/>
+ <path d="m340 692 76-49 79 47v172l-155-72Z" fill="#8c6039" stroke="#cca16a" stroke-width="5"/><path d="m354 692 62-35 67 37-63 37Z" fill="#293d32"/><path d="m369 680 19-44 34 28 24-13 20 38" fill="none" stroke="#728a70" stroke-width="14"/></g>
+</g></svg>

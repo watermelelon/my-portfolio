@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "art",
+    "opening": {
+      "portal": 0,
+      "camera": 1,
+      "panel": "matrix3d(0.307909, 0, 0.951416, 0, 0, 1, 0, 0, -0.951416, 0, 0.307909, 0, 0, 0, 0, 1)"
+    },
+    "elapsedMs": 1439.1999999284744,
+    "peakLight": 0.799985,
+    "arrivalMatches": true
+  },
+  {
+    "returningMs": 454.89999997615814
+  },
+  {
+    "scroll": true,
+    "reducedMotionDirectEntry": true
+  }
+]

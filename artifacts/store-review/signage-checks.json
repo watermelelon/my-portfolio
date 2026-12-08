@@ -1,0 +1,186 @@
+[
+  {
+    "viewport": "desktop",
+    "title": "Emilio Santamaria — Creative Technologist & Software Engineer",
+    "heading": "Emilio Santamaria",
+    "doorLabel": "Enter Emilio Santamaria’s record store and explore projects",
+    "decorativeAlts": true,
+    "overlayLabels": 0,
+    "glassFraction": 0.10747612847222222,
+    "hintSize": 16,
+    "overflow": false,
+    "hintDistanceBelowDoor": 36.625,
+    "primaryAction": "rgb(237, 204, 142)",
+    "roles": [
+      {
+        "text": "Creative Technologist",
+        "font": "\"Bricolage Grotesque\", sans-serif",
+        "color": "rgb(224, 216, 196)",
+        "size": "18px",
+        "height": 40,
+        "nowrap": true,
+        "clipped": false,
+        "bottom": 466.8125
+      },
+      {
+        "text": "Software Engineer",
+        "font": "\"Bricolage Grotesque\", sans-serif",
+        "color": "rgb(224, 216, 196)",
+        "size": "18px",
+        "height": 40,
+        "nowrap": true,
+        "clipped": false,
+        "bottom": 466.8125
+      },
+      {
+        "text": "Research Enthusiast",
+        "font": "\"Bricolage Grotesque\", sans-serif",
+        "color": "rgb(224, 216, 196)",
+        "size": "18px",
+        "height": 40,
+        "nowrap": true,
+        "clipped": false,
+        "bottom": 466.8125
+      }
+    ],
+    "doorTop": 509.546875
+  },
+  {
+    "viewport": "laptop",
+    "title": "Emilio Santamaria — Creative Technologist & Software Engineer",
+    "heading": "Emilio Santamaria",
+    "doorLabel": "Enter Emilio Santamaria’s record store and explore projects",
+    "decorativeAlts": true,
+    "overlayLabels": 0,
+    "glassFraction": 0.10518798828125,
+    "hintSize": 16,
+    "overflow": false,
+    "hintDistanceBelowDoor": 31.65625,
+    "primaryAction": "rgb(237, 204, 142)",
+    "roles": [
+      {
+        "text": "Creative Technologist",
+        "font": "\"Bricolage Grotesque\", sans-serif",
+        "color": "rgb(224, 216, 196)",
+        "size": "15.84px",
+        "height": 35,
+        "nowrap": true,
+        "clipped": false,
+        "bottom": 418.59375
+      },
+      {
+        "text": "Software Engineer",
+        "font": "\"Bricolage Grotesque\", sans-serif",
+        "color": "rgb(224, 216, 196)",
+        "size": "15.84px",
+        "height": 35,
+        "nowrap": true,
+        "clipped": false,
+        "bottom": 418.59375
+      },
+      {
+        "text": "Research Enthusiast",
+        "font": "\"Bricolage Grotesque\", sans-serif",
+        "color": "rgb(224, 216, 196)",
+        "size": "15.84px",
+        "height": 35,
+        "nowrap": true,
+        "clipped": false,
+        "bottom": 418.59375
+      }
+    ],
+    "doorTop": 455.5625
+  },
+  {
+    "viewport": "mobile",
+    "title": "Emilio Santamaria — Creative Technologist & Software Engineer",
+    "heading": "Emilio Santamaria",
+    "doorLabel": "Enter Emilio Santamaria’s record store and explore projects",
+    "decorativeAlts": true,
+    "overlayLabels": 0,
+    "glassFraction": 0.18782051282051282,
+    "hintSize": 16,
+    "overflow": false,
+    "hintDistanceBelowDoor": 17.171875,
+    "primaryAction": "rgb(237, 204, 142)",
+    "roles": [
+      {
+        "text": "Creative Technologist",
+        "font": "\"Bricolage Grotesque\", sans-serif",
+        "color": "rgb(224, 216, 196)",
+        "size": "12.23px",
+        "height": 19,
+        "nowrap": true,
+        "clipped": false,
+        "bottom": 496.78125
+      },
+      {
+        "text": "Software Engineer",
+        "font": "\"Bricolage Grotesque\", sans-serif",
+        "color": "rgb(224, 216, 196)",
+        "size": "12.23px",
+        "height": 19,
+        "nowrap": true,
+        "clipped": false,
+        "bottom": 518.390625
+      },
+      {
+        "text": "Research Enthusiast",
+        "font": "\"Bricolage Grotesque\", sans-serif",
+        "color": "rgb(224, 216, 196)",
+        "size": "12.23px",
+        "height": 19,
+        "nowrap": true,
+        "clipped": false,
+        "bottom": 540
+      }
+    ],
+    "doorTop": 545.484375
+  },
+  {
+    "viewport": "narrow-mobile",
+    "title": "Emilio Santamaria — Creative Technologist & Software Engineer",
+    "heading": "Emilio Santamaria",
+    "doorLabel": "Enter Emilio Santamaria’s record store and explore projects",
+    "decorativeAlts": true,
+    "overlayLabels": 0,
+    "glassFraction": 0.190869140625,
+    "hintSize": 16,
+    "overflow": false,
+    "hintDistanceBelowDoor": 14.109375,
+    "primaryAction": "rgb(237, 204, 142)",
+    "roles": [
+      {
+        "text": "Creative Technologist",
+        "font": "\"Bricolage Grotesque\", sans-serif",
+        "color": "rgb(224, 216, 196)",
+        "size": "10.035px",
+        "height": 16,
+        "nowrap": true,
+        "clipped": false,
+        "bottom": 442.53125
+      },
+      {
+        "text": "Software Engineer",
+        "font": "\"Bricolage Grotesque\", sans-serif",
+        "color": "rgb(224, 216, 196)",
+        "size": "10.035px",
+        "height": 16,
+        "nowrap": true,
+        "clipped": false,
+        "bottom": 460.625
+      },
+      {
+        "text": "Research Enthusiast",
+        "font": "\"Bricolage Grotesque\", sans-serif",
+        "color": "rgb(224, 216, 196)",
+        "size": "10.035px",
+        "height": 16,
+        "nowrap": true,
+        "clipped": false,
+        "bottom": 478.71875
+      }
+    ],
+    "doorTop": 482.140625
+  }
+]

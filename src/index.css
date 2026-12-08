@@ -280,24 +280,19 @@
 
 .fw-wrap {
   width: 100%;
-  height: 100vh;
-  overflow: hidden;
   position: relative;
   background: #080708;
 }
 
 .fw-strip {
   display: flex;
-  flex-direction: row;
-  height: 100%;
-  will-change: transform;
+  flex-direction: column;
 }
 
 .fw-intro-panel,
 .fw-card {
-  flex: 0 0 100vw;
-  width: 100vw;
-  height: 100%;
+  width: 100%;
+  min-width: 0;
   position: relative;
 }
 
@@ -309,7 +304,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 clamp(32px, 7vw, 120px);
+  padding: clamp(64px, 8vw, 120px) clamp(24px, 7vw, 120px);
 }
 
 .fw-eyebrow {
@@ -344,13 +339,14 @@
   font-size: 0.78rem;
   font-weight: 400;
   letter-spacing: 0.08em;
-  color: rgba(230,232,230,0.3);
+  color: rgba(230,232,230,0.65);
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
    PROJECT CARD
    ═══════════════════════════════════════════════════════════════════════════ */
 .fw-card {
+  min-height: min(85svh, 880px);
   display: flex;
   flex-direction: column;
   padding: clamp(28px, 4vh, 52px) clamp(20px, 5vw, 80px);
@@ -377,7 +373,7 @@
 .fw-card-body {
   flex: 1;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: clamp(24px, 5vw, 72px);
   align-items: center;
   min-height: 0;
@@ -393,6 +389,7 @@
 }
 
 .fw-image {
+  z-index: 1;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -455,10 +452,11 @@
   transition: all 0.25s ease;
 }
 
-.fw-link:hover {
-  background: #080708;
-  color: #080708;
-  border-color: #e6e8e6;
+.fw-link:hover { background: rgb(8 7 8 / 10%); }
+.fw-link:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+.fw-info { min-width: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .fw-image, .fw-arrow { transition: none; }
 }
 
 .fw-arrow {
@@ -472,11 +470,11 @@
 
 /* ── Responsive ───────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
+  .fw-card { min-height: 0; padding-block: 40px; }
+
   .fw-card-body {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-    gap: 20px;
-    overflow-y: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
   }
 
   .fw-image-wrap {

@@ -1,0 +1,183 @@
+/*
+  REQUIRES `container-type: size;` on .store-interior-room (StoreInterior.css),
+  so the cq units below resolve against the room.
+
+  Anchors (left / top) are percentages of the room, like your shell polygons.
+  Sizes use --u = 1% of the width of a 16:9 room (the smaller of width or
+  height-based), so props keep their proportions and never turn into ovals.
+
+  Shell reference: back wall = x 28-72%, y 26-69%. Floor starts at y 69%.
+*/
+.store-items {
+  --u-scale: 1; /* bump per breakpoint once the portrait composition exists */
+  --u: calc(min(1cqw, 1cqh * 16 / 9) * var(--u-scale));
+
+  --cream: #ffe2ae;
+  --paper: #cbc2aa;
+  --wood: #8d6a41;
+  --wood-light: #b08b5a;
+  --wood-dark: #534632;
+  --wood-deep: #40372b;
+  --ink: #171e1c;
+  --sage: #626b67;
+  --clay: #8b6850;
+  --mustard: #91815c;
+  --red: #c8553d;
+
+  pointer-events: none;
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+.store-items > * { position: absolute; }
+
+/* ---------- Back wall: Hot releases ---------- */
+.store-items__sign {
+  left: 31%; top: 32%;
+  display: grid; place-items: center;
+  width: calc(var(--u) * 25); height: calc(var(--u) * 3.2);
+  background: var(--wood-deep);
+  border: calc(var(--u) * .3) solid var(--wood);
+  color: var(--cream);
+  font: italic 400 calc(var(--u) * 2.2)/1 "Instrument Serif", Georgia, serif;
+}
+.store-items__sleeve {
+  top: 40%;
+  display: grid; place-items: center;
+  width: calc(var(--u) * 7); aspect-ratio: 1;
+  background: var(--sage);
+  border: calc(var(--u) * .45) solid var(--paper);
+  box-shadow: calc(var(--u) * .4) calc(var(--u) * .55) #171e1c66;
+}
+.store-items__sleeve--1 { left: 31%; }
+.store-items__sleeve--2 { left: 40%; background: var(--clay); }
+.store-items__sleeve--3 { left: 49%; background: var(--mustard); }
+/* the little ledge each sleeve rests on */
+.store-items__sleeve::after {
+  content: "";
+  position: absolute; left: -12%; right: -12%;
+  top: calc(100% + var(--u) * .45);
+  height: calc(var(--u) * .9);
+  background: var(--wood);
+  box-shadow: 0 calc(var(--u) * .35) var(--wood-deep);
+}
+.store-items__sleeve i {
+  position: absolute; left: 50%; top: 50%;
+  width: 63%; aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid #e4d6af66; background: #222927;
+}
+.store-items__sleeve b {
+  position: absolute; left: 50%; top: 50%;
+  width: 23%; aspect-ratio: 1; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #ccb68e;
+}
+
+/* ---------- Ceiling: disco ball ---------- */
+.store-items__disco {
+  left: 58%; top: 0;
+  display: flex; flex-direction: column; align-items: center;
+  width: calc(var(--u) * 5);
+}
+.store-items__disco-string {
+  display: block;
+  width: max(1px, calc(var(--u) * .12)); height: calc(var(--u) * 7);
+  background: #171e1ccc;
+}
+.store-items__disco-ball {
+  display: block;
+  width: 100%; aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, #fffc 0 8%, transparent 30%),
+    repeating-linear-gradient(0deg, #0004 0 1px, transparent 1px calc(var(--u) * .55)),
+    repeating-linear-gradient(90deg, #0004 0 1px, transparent 1px calc(var(--u) * .55)),
+    radial-gradient(circle at 40% 35%, #e1e6e2, #7d8785 55%, #2d3331);
+}
+
+/* ---------- ME, behind the counter ---------- */
+.store-items__me {
+  left: 64.5%; top: 40%;
+  width: calc(var(--u) * 7); height: calc(var(--u) * 17);
+}
+.store-items__me-body {
+  position: absolute; left: 0; right: 0; top: calc(var(--u) * 4.2); bottom: 0;
+  border-radius: calc(var(--u) * 3.5) calc(var(--u) * 3.5) 0 0;
+  background: #3d5a55;
+}
+.store-items__me-head {
+  position: absolute; left: 50%; top: 0;
+  display: grid; place-items: center;
+  width: calc(var(--u) * 4.6); aspect-ratio: 1; border-radius: 50%;
+  transform: translateX(-50%);
+  background: #c79a73;
+  color: var(--ink);
+  font: 700 calc(var(--u) * 1.4)/1 "Bricolage Grotesque", sans-serif;
+}
+.store-items__lanyard {
+  position: absolute; left: 50%; top: calc(var(--u) * 4.6);
+  width: calc(var(--u) * 3.8); height: calc(var(--u) * 5.7);
+  transform: translateX(-50%);
+  overflow: visible;
+  font-family: "Bricolage Grotesque", sans-serif;
+}
+
+/* ---------- Foreground right: checkout counter ---------- */
+.store-items__counter {
+  left: 56%; top: 63%;
+  display: grid; place-items: center;
+  width: calc(var(--u) * 36); height: 30%;
+  background: var(--wood-dark);
+  border-top: calc(var(--u) * 1.2) solid var(--wood-light);
+  box-shadow: inset 0 calc(var(--u) * -1) 0 #0003;
+}
+.store-items__counter span {
+  padding: calc(var(--u) * .5) calc(var(--u) * 1.6);
+  background: var(--cream); color: var(--ink);
+  border-radius: calc(var(--u) * .3);
+  font: 600 calc(var(--u) * 2.2)/1 "Bricolage Grotesque", sans-serif;
+}
+.store-items__register {
+  left: 79%; top: 63%;
+  width: calc(var(--u) * 8); height: calc(var(--u) * 5.5);
+  transform: translateY(calc(-100% + var(--u) * .7)); /* stands on the counter top */
+  background: #2c332f;
+  border-radius: calc(var(--u) * .6);
+  box-shadow: inset 0 0 0 calc(var(--u) * .25) #0006;
+}
+.store-items__register::before {
+  content: "";
+  position: absolute; left: 12%; right: 12%; top: 14%; height: 38%;
+  background: #d9a74f; border-radius: calc(var(--u) * .3);
+}
+
+/* ---------- Foreground left: Explore crate ---------- */
+.store-items__records {
+  left: 6%; top: 74%;
+  display: flex; align-items: flex-end; gap: calc(var(--u) * .3);
+  width: calc(var(--u) * 39); height: calc(var(--u) * 6);
+  transform: translateY(calc(-100% + var(--u) * .3));
+}
+.store-items__records i {
+  flex: 1; height: 100%;
+  background: var(--sage);
+  border: 1px solid #0004;
+  border-radius: calc(var(--u) * .2) calc(var(--u) * .2) 0 0;
+}
+.store-items__records i:nth-child(2n)   { height: 88%; }
+.store-items__records i:nth-child(3n)   { height: 94%; }
+.store-items__records i:nth-child(5n)   { height: 78%; }
+.store-items__records i:nth-child(4n+1) { background: var(--clay); }
+.store-items__records i:nth-child(4n+2) { background: var(--mustard); }
+.store-items__records i:nth-child(4n+3) { background: var(--paper); }
+.store-items__records i:nth-child(7)    { transform: rotate(-6deg); transform-origin: bottom; }
+.store-items__records i:nth-child(11)   { transform: rotate(5deg);  transform-origin: bottom; }
+
+.store-items__bin {
+  left: 5%; top: 74%;
+  display: grid; place-items: center;
+  width: calc(var(--u) * 41); height: 18%;
+  background: linear-gradient(var(--wood), var(--wood-dark));
+  border-top: calc(var(--u) * .8) solid var(--wood-light);
+  color: var(--cream);
+  font: 600 calc(var(--u) * 3)/1 "Bricolage Grotesque", sans-serif;
+  text-shadow: 0 calc(var(--u) * .2) 0 #0006;
+}

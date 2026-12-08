@@ -1,0 +1,64 @@
+[
+  {
+    "desktop": {
+      "overflow": false,
+      "quality": "low",
+      "heroNodes": 64,
+      "filters": 0,
+      "images": []
+    }
+  },
+  {
+    "wagon": {
+      "roof": 775.1875,
+      "clipTop": 0,
+      "clipHeight": 900,
+      "viewportHeight": 900
+    },
+    "sedan": {
+      "roof": 775.1875,
+      "clipTop": 0,
+      "clipHeight": 900,
+      "viewportHeight": 900
+    }
+  },
+  {
+    "catMotion": {
+      "left": -2.46,
+      "right": 2.46,
+      "closed": 0.06,
+      "opened": 1
+    }
+  },
+  {
+    "keyboard": "Pause first, door Enter, Escape skips, performance mode cleaned up"
+  },
+  {
+    "mobile": {
+      "overflow": false,
+      "controls": [
+        "Pause motion",
+        "Menu"
+      ],
+      "doorWidth": 95.3125,
+      "images": []
+    }
+  },
+  {
+    "pausedEntry": "Direct entry without animation"
+  },
+  {
+    "reducedMotion": "No cars, no entry animation"
+  },
+  {
+    "shortViewportCar": {
+      "roof": 299,
+      "clipTop": 0,
+      "clipHeight": 390,
+      "viewportHeight": 390
+    }
+  },
+  {
+    "scroll": "Reveal starts and resets without stale performance mode"
+  }
+]

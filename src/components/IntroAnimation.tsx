@@ -1,20 +1,19 @@
 import { useRef, useEffect, useState } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import BlueBallEyes from "./BlueBallEyes";
 
-gsap.registerPlugin(ScrollTrigger);
 
 export default function IntroAnimation() {
   const containerRef = useRef<HTMLDivElement>(null);
   const ballRef = useRef<HTMLDivElement>(null);
+  const eyesRef = useRef<HTMLSpanElement>(null);
   const circlesRef = useRef<(HTMLDivElement | null)[]>([]);
   const cursorGlowRef = useRef<HTMLDivElement>(null);
   
   const leftFooterRef = useRef<HTMLDivElement>(null);
   const rightFooterRef = useRef<HTMLDivElement>(null);
   const scrollCueRef = useRef<HTMLDivElement>(null);
-  const ballTextContainerRef = useRef<HTMLDivElement>(null);
   const topInfoRef = useRef<HTMLDivElement>(null);
 
   const [currentTime, setCurrentTime] = useState<string>("");
@@ -45,7 +44,7 @@ export default function IntroAnimation() {
     gsap.set(scrollCueRef.current, { opacity: 0 });
     gsap.set(topInfoRef.current, { opacity: 0 });
     gsap.set(ball, { scale: 0, opacity: 0, borderRadius: "50%" });
-    gsap.set(ballTextContainerRef.current, { opacity: 0, scale: 0.8 });
+    gsap.set(eyesRef.current, { autoAlpha: 0 });
 
     const vw = window.innerWidth;
     const vh = window.innerHeight;
@@ -99,6 +98,12 @@ export default function IntroAnimation() {
       ease: "elastic.out(1, 0.5)",
     });
 
+    master.to(eyesRef.current, {
+      autoAlpha: 1,
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : .3,
+      ease: "power2.out",
+    });
+
     master.to(".intro-text-letter", {
       opacity: 1,
       y: 0,
@@ -120,11 +125,6 @@ export default function IntroAnimation() {
       opacity: 0.6,
       duration: 1,
       ease: "power2.out"
-    }, "<")
-    .to(cursorGlowRef.current, {
-      opacity: 1,
-      duration: 1,
-      ease: "power2.inOut",
     }, "<");
 
     // Random Letter Flips
@@ -140,100 +140,32 @@ export default function IntroAnimation() {
       }
     }, 2500);
 
-    // 6. ScrollTrigger Logic (Extended Viewport)
-    const scrollTL = gsap.timeline({
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top top",
-        end: "+=4000", // Much longer scroll distance for the sequence
-        scrub: 1,
-        pin: true,
-      }
-    });
-
-    // STEP 1: Move ball down and scale up massively (Keep it BLUE)
-    scrollTL.fromTo(ball, 
-      { scale: 1, borderRadius: "50%", backgroundColor: "#3772ff" }, 
-      {
-        x: 0, 
-        y: vh * 0.4, 
-        scale: 40, // Grow massive
-        duration: 2, 
-        ease: "power2.inOut",
-      }, 0
-    );
-
-    scrollTL.to(leftFooterRef.current, {
-      x: vw / 2 - 150,
-      opacity: 0,
-      duration: 1.5,
-      ease: "power2.inOut",
-    }, 0);
-    
-    scrollTL.to(rightFooterRef.current, {
-      x: -(vw / 2 - 150),
-      opacity: 0,
-      duration: 1.5,
-      ease: "power2.inOut",
-    }, 0);
-
-    scrollTL.to(scrollCueRef.current, {
-      opacity: 0,
-      duration: 0.5,
-      ease: "power2.out",
-    }, 0);
-    
-    // STEP 2: Fade in text inside the blue ball
-    scrollTL.to(ballTextContainerRef.current, {
-      opacity: 1,
-      scale: 1,
-      y: vh * 0.4,
-      duration: 1.2,
-      ease: "power2.out",
-    }, 0.8); 
-
-    // Add reading time (pause in the timeline)
-    scrollTL.to({}, { duration: 1.5 });
-
-    // STEP 3: Fade out the journey text
-    scrollTL.to(ballTextContainerRef.current, {
-      opacity: 0,
-      scale: 0.9,
-      duration: 1,
-      ease: "power2.inOut",
-    });
-
-    // STEP 4: Ball shrinks and morphs into a square on the left
-    scrollTL.to(ball, {
-      scale: 2.5, // Shrink to a moderate size
-      borderRadius: "0%", // Morph into a square (no rounded edges)
-      x: -(vw / 2) + (vw * 0.2), // Move to the left side of the screen
-      y: vh * 0.4, // Keep vertical position
-      duration: 2,
-      ease: "power3.inOut"
-    });
-
-    // Interactive Marquee Cursor
-    const moveGlow = (e: MouseEvent) => {
-      if (cursorGlowRef.current) {
-        gsap.to(cursorGlowRef.current, {
-          x: e.clientX, 
-          y: e.clientY,
-          duration: 0.15,
-          ease: "power2.out",
-        });
-      }
+    // Local coordinates and clipping keep the marquee inside the hero.
+    const hero = containerRef.current;
+    const cursor = cursorGlowRef.current;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const hideGlow = () => {
+      if (cursor) { gsap.killTweensOf(cursor); gsap.set(cursor, { autoAlpha: 0 }); }
     };
-    
-    gsap.set(cursorGlowRef.current, {
-      x: vw / 2,
-      y: vh / 2,
-      opacity: 0,
-    });
-
-    window.addEventListener("mousemove", moveGlow);
+    const moveGlow = (event: MouseEvent) => {
+      if (!hero || !cursor || !finePointer.matches || reducedMotion.matches) return;
+      const rect = hero.getBoundingClientRect();
+      gsap.to(cursor, {
+        x: event.clientX - rect.left, y: event.clientY - rect.top,
+        autoAlpha: 1, duration: .12, ease: "power2.out", overwrite: "auto",
+      });
+    };
+    hideGlow();
+    hero?.addEventListener("mousemove", moveGlow);
+    hero?.addEventListener("mouseleave", hideGlow);
+    window.addEventListener("scroll", hideGlow, { passive: true });
+    window.addEventListener("blur", hideGlow);
     return () => {
-      window.removeEventListener("mousemove", moveGlow);
+      hero?.removeEventListener("mousemove", moveGlow);
+      hero?.removeEventListener("mouseleave", hideGlow);
+      window.removeEventListener("scroll", hideGlow);
+      window.removeEventListener("blur", hideGlow);
       clearInterval(flipInterval);
     };
 
@@ -304,7 +236,8 @@ export default function IntroAnimation() {
             <div 
               ref={ballRef} 
               className="absolute w-full h-full bg-[#3772ff] rounded-full shadow-[0_10px_30px_rgba(55,114,255,0.2)] z-40"
-            />
+              aria-hidden="true"
+            ><span ref={eyesRef} className="hero-ball-eyes"><BlueBallEyes /></span></div>
           </div>
         </div>
 
@@ -331,32 +264,11 @@ export default function IntroAnimation() {
         </div>
       </div>
       
-      {/* Text inside the expanding ball (Ball is BLUE, text is WHITE/BLACK) */}
-      <div 
-        ref={ballTextContainerRef}
-        className="absolute top-0 left-0 w-full h-full flex flex-col items-center justify-center pointer-events-none z-40"
-      >
-        <div className="text-white/70 text-sm md:text-lg tracking-[0.3em] uppercase mb-6 font-medium">
-          Chapter One
-        </div>
-        
-        <div className="text-white font-extrabold text-5xl md:text-8xl tracking-tight uppercase text-center leading-none drop-shadow-lg">
-          Welcome to <br /> the Journey
-        </div>
-
-        <div className="text-[#080708] bg-white/90 px-6 py-3 rounded-full text-sm md:text-lg mt-8 font-semibold text-center max-w-2xl shadow-xl">
-          A showcase of playful ideas transformed into powerful digital interfaces.
-        </div>
-
-        <div className="text-white/70 text-sm md:text-lg tracking-[0.3em] uppercase mt-12 font-medium">
-          Keep scrolling
-        </div>
-      </div>
-
       {/* Interactive Cursor Marquee */}
       <div 
         ref={cursorGlowRef} 
-        className="hidden md:block pointer-events-none fixed top-0 left-0 z-[9999]"
+        className="hero-cursor-marquee hidden md:block pointer-events-none absolute top-0 left-0 z-[9999]"
+        aria-hidden="true"
       >
         <div className="absolute top-4 left-4 w-32 h-7 bg-white text-[#080708] rounded-none flex items-center overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.2)]">
           <div className="animate-marquee whitespace-nowrap text-[9px] md:text-[10px] font-extrabold tracking-tight flex items-center gap-1 w-max px-2">

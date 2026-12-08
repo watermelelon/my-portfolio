@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="440" viewBox="0 0 200 440">
+<defs><linearGradient id="paint" x2="1" y2="1"><stop stop-color="#3c5644"/><stop offset="1" stop-color="#1c342c"/></linearGradient></defs>
+<g id="door-panel"><path d="M0 0h200v440H0ZM18 20v290h164V20Z" fill="url(#paint)" fill-rule="evenodd" stroke="#99a47d" stroke-width="3"/>
+<path d="M12 14h176v302H12Z" fill="none" stroke="#aeaa7b" stroke-width="3"/><path d="M20 334h160v86H20Z" fill="#263b30" stroke="#668165" stroke-width="3"/>
+<path d="m8 30 2 42m178 240-3 21M25 427l22-2m89-405 11 2" stroke="#b6b181" stroke-width="2" opacity=".5"/>
+<g id="handle"><rect x="183" y="209" width="7" height="43" rx="3" fill="#d4ad63"/><circle cx="186" cy="261" r="4" fill="#d4ad63"/></g></g></svg>

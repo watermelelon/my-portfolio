@@ -1,0 +1,504 @@
+{
+  "version": 3,
+  "status": "layout locked",
+  "name": "Emilio Santamaria — After Hours",
+  "layoutSource": "../store-layers/framing.css",
+  "variants": [
+    {
+      "name": "desktop",
+      "viewport": [
+        1440,
+        900
+      ],
+      "canvas": [
+        3663,
+        947
+      ],
+      "world": {
+        "width": 1221,
+        "height": 740
+      },
+      "worldOrigin": [
+        1221,
+        0
+      ],
+      "worldLayout": {
+        "left": "50%",
+        "bottomPx": 50,
+        "width": "min(96vw, calc((100svh - 160px) * 1.65), 1400px)",
+        "aspectRatio": 1.65,
+        "transform": "translateX(-50%)"
+      },
+      "sky": {
+        "file": "desktop-sky.webp",
+        "registration": "viewport cover; includes far skyline and cables"
+      },
+      "layers": [
+        {
+          "name": "neighbors",
+          "file": "desktop-neighbors.webp",
+          "size": [
+            3663,
+            947
+          ]
+        },
+        {
+          "name": "pavement",
+          "file": "desktop-pavement.webp",
+          "size": [
+            3663,
+            947
+          ]
+        },
+        {
+          "name": "facade-shell",
+          "file": "desktop-facade-shell.webp",
+          "size": [
+            3663,
+            947
+          ]
+        },
+        {
+          "name": "windows",
+          "file": "desktop-windows.webp",
+          "size": [
+            3663,
+            947
+          ]
+        },
+        {
+          "name": "props",
+          "file": "desktop-props.webp",
+          "size": [
+            3663,
+            947
+          ]
+        },
+        {
+          "name": "glow-red",
+          "file": "desktop-glow-red.webp",
+          "size": [
+            3663,
+            947
+          ]
+        },
+        {
+          "name": "glow-blue",
+          "file": "desktop-glow-blue.webp",
+          "size": [
+            3663,
+            947
+          ]
+        },
+        {
+          "name": "glow-amber",
+          "file": "desktop-glow-amber.webp",
+          "size": [
+            3663,
+            947
+          ]
+        },
+        {
+          "name": "roles",
+          "file": "desktop-roles.webp",
+          "size": [
+            3663,
+            947
+          ]
+        },
+        {
+          "name": "cat-body",
+          "file": "desktop-cat-body.webp",
+          "size": [
+            3663,
+            947
+          ]
+        },
+        {
+          "name": "cat-eyes",
+          "file": "desktop-cat-eyes.webp",
+          "size": [
+            3663,
+            947
+          ]
+        },
+        {
+          "name": "neon",
+          "file": "desktop-neon.webp",
+          "size": [
+            3663,
+            947
+          ]
+        }
+      ],
+      "combinedRuntime": {
+        "file": "desktop-base.webp",
+        "note": "Use this OR the separate architecture/props layers, then add the three glows and live elements."
+      },
+      "sign": {
+        "x": 1428.4609375,
+        "y": 17.3125,
+        "width": 782.078125,
+        "height": 257.71875
+      },
+      "shop": {
+        "x": 1433.453125,
+        "y": 273.796875,
+        "width": 820.5,
+        "height": 355.203125
+      },
+      "roles": {
+        "x": 1456.578125,
+        "y": 316.53125,
+        "width": 774.25,
+        "height": 40.28125
+      },
+      "cat": {
+        "combined": "desktop-cat.webp",
+        "body": "desktop-cat-body.webp",
+        "eyes": "desktop-cat-eyes.webp",
+        "rect": {
+          "x": 2216.421875,
+          "y": 227.40625,
+          "width": 34.1875,
+          "height": 34.1875
+        },
+        "eyesRect": {
+          "x": 2222.90625,
+          "y": 226.734375,
+          "width": 15.375,
+          "height": 5.46875
+        },
+        "eyesPivot": [
+          2230.59375,
+          229.46875
+        ]
+      },
+      "door": {
+        "opening": {
+          "x": 1766.3125,
+          "y": 412.6875,
+          "width": 154.765625,
+          "height": 134.078125
+        },
+        "frame": {
+          "file": "../store-layers/desktop-door-frame.svg",
+          "rect": {
+            "x": 1745.328125,
+            "y": 399.546875,
+            "width": 196.734375,
+            "height": 211.140625
+          }
+        },
+        "panel": {
+          "file": "../store-layers/door-panel.svg",
+          "rect": {
+            "x": 1749.328125,
+            "y": 403.546875,
+            "width": 188.734375,
+            "height": 203.140625
+          },
+          "hinge": [
+            1749.328125,
+            403.546875
+          ],
+          "transformOrigin": "0% 50%"
+        },
+        "interior": {
+          "file": "interior-3x.png",
+          "rect": {
+            "x": 1749.328125,
+            "y": 403.546875,
+            "width": 188.734375,
+            "height": 203.140625
+          },
+          "fit": "cover"
+        }
+      },
+      "windows": [
+        {
+          "x": 1464.859375,
+          "y": 399.546875,
+          "width": 265.828125,
+          "height": 211.140625
+        },
+        {
+          "x": 1956.703125,
+          "y": 399.546875,
+          "width": 265.84375,
+          "height": 211.140625
+        }
+      ]
+    },
+    {
+      "name": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "canvas": [
+        1146,
+        596
+      ],
+      "world": {
+        "width": 382,
+        "height": 466
+      },
+      "worldOrigin": [
+        382,
+        0
+      ],
+      "worldLayout": {
+        "left": "50%",
+        "bottomPx": 72,
+        "width": "min(98vw, calc((100svh - 135px) * .82))",
+        "aspectRatio": 0.82,
+        "transform": "translateX(-50%)"
+      },
+      "sky": {
+        "file": "mobile-sky.webp",
+        "registration": "viewport cover; includes far skyline and cables"
+      },
+      "layers": [
+        {
+          "name": "neighbors",
+          "file": "mobile-neighbors.webp",
+          "size": [
+            1146,
+            596
+          ]
+        },
+        {
+          "name": "pavement",
+          "file": "mobile-pavement.webp",
+          "size": [
+            1146,
+            596
+          ]
+        },
+        {
+          "name": "facade-shell",
+          "file": "mobile-facade-shell.webp",
+          "size": [
+            1146,
+            596
+          ]
+        },
+        {
+          "name": "windows",
+          "file": "mobile-windows.webp",
+          "size": [
+            1146,
+            596
+          ]
+        },
+        {
+          "name": "props",
+          "file": "mobile-props.webp",
+          "size": [
+            1146,
+            596
+          ]
+        },
+        {
+          "name": "glow-red",
+          "file": "mobile-glow-red.webp",
+          "size": [
+            1146,
+            596
+          ]
+        },
+        {
+          "name": "glow-blue",
+          "file": "mobile-glow-blue.webp",
+          "size": [
+            1146,
+            596
+          ]
+        },
+        {
+          "name": "glow-amber",
+          "file": "mobile-glow-amber.webp",
+          "size": [
+            1146,
+            596
+          ]
+        },
+        {
+          "name": "roles",
+          "file": "mobile-roles.webp",
+          "size": [
+            1146,
+            596
+          ]
+        },
+        {
+          "name": "cat-body",
+          "file": "mobile-cat-body.webp",
+          "size": [
+            1146,
+            596
+          ]
+        },
+        {
+          "name": "cat-eyes",
+          "file": "mobile-cat-eyes.webp",
+          "size": [
+            1146,
+            596
+          ]
+        },
+        {
+          "name": "neon",
+          "file": "mobile-neon.webp",
+          "size": [
+            1146,
+            596
+          ]
+        }
+      ],
+      "combinedRuntime": {
+        "file": "mobile-base.webp",
+        "note": "Use this OR the separate architecture/props layers, then add the three glows and live elements."
+      },
+      "sign": {
+        "x": 405.875,
+        "y": 59.71875,
+        "width": 314.875,
+        "height": 103.765625
+      },
+      "shop": {
+        "x": 408.734375,
+        "y": 163.09375,
+        "width": 328.515625,
+        "height": 247
+      },
+      "roles": {
+        "x": 418.171875,
+        "y": 171.484375,
+        "width": 309.640625,
+        "height": 62.5
+      },
+      "cat": {
+        "combined": "mobile-cat.webp",
+        "body": "mobile-cat-body.webp",
+        "eyes": "mobile-cat-eyes.webp",
+        "rect": {
+          "x": 722.03125,
+          "y": 145.140625,
+          "width": 14.125,
+          "height": 14.125
+        },
+        "eyesRect": {
+          "x": 724.703125,
+          "y": 144.859375,
+          "width": 6.34375,
+          "height": 2.25
+        },
+        "eyesPivot": [
+          727.875,
+          145.984375
+        ]
+      },
+      "door": {
+        "opening": {
+          "x": 536.375,
+          "y": 249.375,
+          "width": 73.21875,
+          "height": 101.09375
+        },
+        "frame": {
+          "file": "../store-layers/mobile-door-frame.svg",
+          "rect": {
+            "x": 525.34375,
+            "y": 239.484375,
+            "width": 95.28125,
+            "height": 159.15625
+          }
+        },
+        "panel": {
+          "file": "../store-layers/door-panel.svg",
+          "rect": {
+            "x": 528.34375,
+            "y": 242.484375,
+            "width": 89.28125,
+            "height": 153.15625
+          },
+          "hinge": [
+            528.34375,
+            242.484375
+          ],
+          "transformOrigin": "0% 50%"
+        },
+        "interior": {
+          "file": "interior-3x.png",
+          "rect": {
+            "x": 528.34375,
+            "y": 242.484375,
+            "width": 89.28125,
+            "height": 153.15625
+          },
+          "fit": "cover"
+        }
+      },
+      "windows": [
+        {
+          "x": 419.359375,
+          "y": 239.484375,
+          "width": 100.265625,
+          "height": 159.15625
+        },
+        {
+          "x": 626.34375,
+          "y": 239.484375,
+          "width": 100.265625,
+          "height": 159.15625
+        }
+      ]
+    }
+  ],
+  "interior": {
+    "master": "interior-3x.png",
+    "size": [
+      1800,
+      2700
+    ],
+    "runtime": "interior.webp",
+    "mobile": "interior-mobile.webp",
+    "firstFrameComponent": "StoreRoomFrame"
+  },
+  "neon": {
+    "source": "../store-layers/after-hours-sign.svg",
+    "base": "sign-base.webp",
+    "flickeringLetter": "sign-letter.webp",
+    "recordGrooves": "sign-record.webp"
+  },
+  "cars": {
+    "wagon": {
+      "body": "foreground-wagon.webp",
+      "glassMask": "../store-layers/wagon-glass.svg"
+    },
+    "sedan": {
+      "body": "foreground-sedan.webp",
+      "glassMask": "../store-layers/sedan-glass.svg"
+    },
+    "reflectionPeakOpacity": 0.56,
+    "cycleMs": 36000,
+    "offsetMs": 18000
+  },
+  "transition": {
+    "grayboxPreview": "/?store-preview=graybox",
+    "durationMs": 1100,
+    "returningMs": 400,
+    "openingFraction": 0.2,
+    "streetScale": 1,
+    "peakLightOpacity": 0.8,
+    "skip": "Escape or Skip transition",
+    "motion": "Pause motion and prefers-reduced-motion bypass animation"
+  },
+  "accessibility": {
+    "heading": "Emilio Santamaria",
+    "doorLabel": "Enter Emilio Santamaria’s record store and explore projects",
+    "decorativeImages": "Empty alt; retain the real heading, role text, guidance and accessible door link."
+  }
+}

@@ -1,0 +1,31 @@
+/* One pinned scene: open (12%), push (30%), walk (58%). Hero art stays fixed. */
+.record-store { height: 480svh; z-index: 1; }
+.record-store[data-room-empty="true"] { height: 180svh; }
+.store-camera { transform-origin: var(--door-vp-x) var(--door-vp-y); }
+.shop-door { background: transparent; }
+.shop-door__glass { inset: 0; background: transparent; }
+.store-live-portal { background: #241e1b; }
+.store-entry-light { background: #ffe2ae; }
+.store-door-panels { position: absolute; z-index: 4; top: 0; left: 0; perspective: 900px; transform-origin: 50% 50%; pointer-events: none; }
+.store-door-leaf { position: absolute; top: 0; bottom: 0; width: 50%; backface-visibility: hidden; }
+.store-door-leaf img { display: block; width: 100%; height: 100%; }
+.store-door-leaf--left { left: 0; transform-origin: 0 50%; transform: rotateY(calc(max(var(--door-open, 0), var(--door-hover, 0)) * -84deg)); }
+.store-door-leaf--right { right: 0; transform-origin: 100% 50%; transform: rotateY(calc(max(var(--door-open, 0), var(--door-hover, 0)) * 84deg)); }
+.record-store:not([data-performance-mode="true"]) .store-door-leaf { transition: transform 350ms cubic-bezier(.2,.7,.3,1); }
+.record-store:has(.shop-door:hover), .record-store:has(.shop-door:focus-visible) { --door-hover: .53; }
+.record-store[data-motion-paused="true"] { --door-hover: 0 !important; }
+.record-store[data-motion-paused="true"] .store-door-leaf { transition: none; }
+.record-store[data-performance-mode="true"] .store-glow { animation-play-state: paused; opacity: 1; }
+.record-store[data-performance-mode="true"] *, .record-store[data-performance-mode="true"] *::before, .record-store[data-performance-mode="true"] *::after { animation-play-state: paused !important; }
+.record-store[data-entering="true"] .store-cue { visibility: visible; }
+.record-store[data-performance-mode="true"] .store-cue { text-shadow: none; }
+.record-store[data-threshold-active="true"] .store-foreground, .record-store[data-threshold-active="true"] .store-grain { visibility: hidden; }
+.record-store[data-entry-complete="true"] { pointer-events: none; }
+/* The identical arrival wall sits UNDER the last pinned viewport. Both then
+   scroll away together, avoiding a second room or a duplicated full-screen wall. */
+.work-board { margin-top: 0; }
+.work-room-arrival { margin-bottom: 80px; background: #2c2822; }
+@media (prefers-reduced-motion: reduce) {
+  .record-store { --door-hover: 0 !important; }
+  .record-store .store-door-leaf { transition: none; }
+}

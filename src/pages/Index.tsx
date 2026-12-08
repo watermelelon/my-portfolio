@@ -5,11 +5,10 @@ import Footer from '@/components/Footer';
 import IntroAnimation from '@/components/IntroAnimation';
 import FeaturedWork from '@/components/FeaturedWork';
 import Playground from '@/components/Playground';
-import Philosophy from '@/components/Philosophy';
 
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-clip">
 
       <StaggeredMenu 
         position="right" 
@@ -21,7 +20,6 @@ const Index = () => {
         items={[
           { label: "Work", ariaLabel: "Featured Work", link: "#featured-work" },
           { label: "Playground", ariaLabel: "Playground", link: "#playground" },
-          { label: "Philosophy", ariaLabel: "Philosophy", link: "#philosophy" },
           { label: "About", ariaLabel: "About", link: "#about" },
           { label: "Contact", ariaLabel: "Contact", link: "#contact" }
         ]}
@@ -29,7 +27,6 @@ const Index = () => {
       <IntroAnimation />
       <FeaturedWork />
       <Playground />
-      <Philosophy />
       <About />
       <Contact />
       <Footer />

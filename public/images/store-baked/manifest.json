@@ -1,0 +1,310 @@
+{
+  "desktop-base.webp": {
+    "bytes": 90874,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-cat-body.webp": {
+    "bytes": 9370,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-cat-eyes.webp": {
+    "bytes": 8444,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-cat.webp": {
+    "bytes": 9822,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-facade-shell.webp": {
+    "bytes": 14252,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-facade.webp": {
+    "bytes": 42422,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-glow-amber.webp": {
+    "bytes": 96222,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-glow-blue.webp": {
+    "bytes": 39048,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-glow-red.webp": {
+    "bytes": 59548,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-neighbors.webp": {
+    "bytes": 45022,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-neon.webp": {
+    "bytes": 50140,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-pavement.webp": {
+    "bytes": 13260,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-props.webp": {
+    "bytes": 37990,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-roles.webp": {
+    "bytes": 20730,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-sky.webp": {
+    "bytes": 14018,
+    "size": [
+      1440,
+      900
+    ]
+  },
+  "desktop-street.webp": {
+    "bytes": 18648,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "desktop-windows.webp": {
+    "bytes": 30576,
+    "size": [
+      3663,
+      947
+    ]
+  },
+  "foreground-sedan.webp": {
+    "bytes": 21634,
+    "size": [
+      1200,
+      320
+    ]
+  },
+  "foreground-wagon.webp": {
+    "bytes": 22280,
+    "size": [
+      1200,
+      320
+    ]
+  },
+  "grain.png": {
+    "bytes": 5168,
+    "size": [
+      64,
+      64
+    ]
+  },
+  "interior-3x.png": {
+    "bytes": 3485955,
+    "size": [
+      1800,
+      2700
+    ]
+  },
+  "interior-3x.webp": {
+    "bytes": 166354,
+    "size": [
+      1800,
+      2700
+    ]
+  },
+  "interior-mobile.webp": {
+    "bytes": 36016,
+    "size": [
+      600,
+      900
+    ]
+  },
+  "interior.webp": {
+    "bytes": 82780,
+    "size": [
+      1200,
+      1800
+    ]
+  },
+  "mobile-base.webp": {
+    "bytes": 31136,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-cat-body.webp": {
+    "bytes": 1886,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-cat-eyes.webp": {
+    "bytes": 2192,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-cat.webp": {
+    "bytes": 2266,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-facade-shell.webp": {
+    "bytes": 3726,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-facade.webp": {
+    "bytes": 16372,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-glow-amber.webp": {
+    "bytes": 32184,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-glow-blue.webp": {
+    "bytes": 15136,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-glow-red.webp": {
+    "bytes": 23934,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-neighbors.webp": {
+    "bytes": 13674,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-neon.webp": {
+    "bytes": 13880,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-pavement.webp": {
+    "bytes": 2898,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-props.webp": {
+    "bytes": 10730,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-roles.webp": {
+    "bytes": 9746,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-sky.webp": {
+    "bytes": 4290,
+    "size": [
+      390,
+      844
+    ]
+  },
+  "mobile-street.webp": {
+    "bytes": 5118,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "mobile-windows.webp": {
+    "bytes": 12516,
+    "size": [
+      1146,
+      596
+    ]
+  },
+  "sign-base.webp": {
+    "bytes": 72550,
+    "size": [
+      1320,
+      435
+    ]
+  },
+  "sign-letter.webp": {
+    "bytes": 19866,
+    "size": [
+      1320,
+      435
+    ]
+  },
+  "sign-record.webp": {
+    "bytes": 11956,
+    "size": [
+      200,
+      200
+    ]
+  }
+}

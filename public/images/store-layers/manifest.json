@@ -1,0 +1,75 @@
+{
+  "version": 3,
+  "sceneManifest": "../store-baked/layer-manifest.json",
+  "layoutStatus": "locked",
+  "master": {
+    "file": "door-assembly.svg",
+    "width": 600,
+    "height": 900
+  },
+  "layers": [
+    {
+      "name": "interior",
+      "file": "interior.svg",
+      "nativeSize": [
+        600,
+        900
+      ],
+      "assemblyRect": [
+        218,
+        120,
+        164,
+        290
+      ],
+      "fit": "cover"
+    },
+    {
+      "name": "panel",
+      "file": "door-panel.svg",
+      "nativeSize": [
+        200,
+        440
+      ],
+      "assemblyRect": [
+        200,
+        100,
+        200,
+        440
+      ],
+      "hinge": [
+        200,
+        100
+      ],
+      "localTransformOrigin": "0% 50%"
+    },
+    {
+      "name": "glow",
+      "file": "door-glow.svg",
+      "nativeSize": [
+        600,
+        900
+      ],
+      "assemblyRect": [
+        0,
+        0,
+        600,
+        900
+      ],
+      "blendMode": "screen"
+    }
+  ],
+  "portrait": "shop-mobile.svg",
+  "selectedSign": "after-hours-sign.svg",
+  "interior3x": "interior-3x.svg",
+  "alternative": "sign-alternative.svg",
+  "runtime": {
+    "panel": ".shop-door__leaf",
+    "interior": ".shop-door__interior",
+    "glow": ".store-glow--amber",
+    "firstFrame": ".work-room-arrival",
+    "pauseAttribute": "data-motion-paused",
+    "performanceAttribute": "data-performance-mode",
+    "plates": "../store-baked/manifest.json",
+    "interiorImage": "../store-baked/interior.webp"
+  }
+}

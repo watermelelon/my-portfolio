@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "graybox",
+    "opening": {
+      "portal": 0,
+      "camera": 1,
+      "panel": "matrix3d(0.266848, 0, 0.963739, 0, 0, 1, 0, 0, -0.963739, 0, 0.266848, 0, 0, 0, 0, 1)"
+    },
+    "elapsedMs": 1180.5999999046326,
+    "peakLight": 0.799985,
+    "arrivalMatches": true
+  },
+  {
+    "returningMs": 440.60000002384186
+  },
+  {
+    "scroll": true,
+    "reducedMotionDirectEntry": true
+  }
+]

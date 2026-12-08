@@ -1,0 +1,336 @@
+/* ------------------------------------------------------------------
+   Playground: a board of solid blocks, tilted in perspective.
+   Swap the colours below for your site's exact primaries.
+   ------------------------------------------------------------------ */
+
+.playground {
+  /* Dark theme (matches the black site). For a light section use
+     bg #fff, text #111, line #111. */
+  --pg-bg: #000000;
+  --pg-text: #ffffff;
+  --pg-line: #ffffff;   /* block outlines */
+  --pg-ink: #111111;    /* dark text used on the yellow blocks */
+
+  --pg-blue: #1f4fd8;
+  --pg-blue-dark: #153aa3;
+  --pg-red: #e5352b;
+  --pg-red-dark: #b32219;
+  --pg-yellow: #ffc712;
+  --pg-yellow-dark: #c99600;
+
+  /* Tweak the feel here */
+  --pg-depth: 24px;      /* thickness of each block */
+  --pg-lift: 40px;       /* how far a block pops toward you when open */
+  --pg-tilt-x: 16deg;    /* board leans back */
+  --pg-tilt-y: -22deg;   /* board turns sideways */
+  --pg-tilt-z: -2deg;     /* slight roll for extra drama */
+  --pg-perspective: 1200px;
+  --pg-shift-x: -6%;     /* nudge the board left/right */
+  --pg-shift-y: -10%;     /* pull the board up toward the title (more negative = closer) */
+
+  background: var(--pg-bg);
+  color: var(--pg-text);
+  padding: clamp(48px, 6vw, 88px) 24px;
+  overflow: hidden;
+}
+
+.playground__inner {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.playground__header {
+  margin-bottom: clamp(8px, 2vw, 24px);
+}
+
+.playground__header h2 {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1;
+  margin: 0 0 12px;
+}
+
+.playground__header p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* ---------- 3D stage ---------- */
+
+.playground__stage {
+  --lean-x: 0deg;
+  --lean-y: 0deg;
+  perspective: var(--pg-perspective);
+  perspective-origin: 50% 40%;
+  padding: 12px 0 32px;
+}
+
+.playground__board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  transform-style: preserve-3d;
+  transform: translate3d(var(--pg-shift-x), var(--pg-shift-y), 0)
+    rotateX(calc(var(--pg-tilt-x) + var(--lean-x)))
+    rotateY(calc(var(--pg-tilt-y) + var(--lean-y)))
+    rotateZ(var(--pg-tilt-z));
+  transition: transform 0.35s ease-out;
+}
+
+/* ---------- Block ---------- */
+
+.block {
+  --c: var(--pg-blue);
+  --c-dark: var(--pg-blue-dark);
+  --on-c: #ffffff;
+
+  position: relative;
+  aspect-ratio: 4 / 3.3;
+  transform-style: preserve-3d;
+  transform: translateZ(0);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.block--red {
+  --c: var(--pg-red);
+  --c-dark: var(--pg-red-dark);
+}
+
+.block--yellow {
+  --c: var(--pg-yellow);
+  --c-dark: var(--pg-yellow-dark);
+  --on-c: var(--pg-ink);
+}
+
+.block[data-expanded="true"] {
+  transform: translateZ(var(--pg-lift));
+}
+
+/* Front face */
+.block__front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--c);
+  color: var(--on-c);
+  border: 2px solid var(--pg-line);
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.block__image {
+  flex: 1 1 0;
+  min-height: 0;
+  background: var(--pg-bg);
+  border-bottom: 2px solid var(--pg-line);
+}
+
+.block__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.block__footer {
+  flex: 0 0 auto;
+  padding: 0 12px;
+}
+
+.block__footer h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.block__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.block__toggle svg {
+  flex: none;
+  transition: transform 0.25s ease;
+}
+
+.block[data-expanded="true"] .block__toggle svg {
+  transform: rotate(45deg);
+}
+
+.block__toggle:focus-visible,
+.block__link:focus-visible {
+  outline: 3px solid var(--pg-line);
+  outline-offset: 2px;
+}
+
+.block--yellow .block__toggle:focus-visible,
+.block--yellow .block__link:focus-visible {
+  outline-color: var(--pg-ink);
+}
+
+.block--blue .block__toggle:focus-visible,
+.block--red .block__toggle:focus-visible,
+.block--blue .block__link:focus-visible,
+.block--red .block__link:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Collapsible info: the footer grows, the image shrinks, the block stays the same size */
+.block__info {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.block[data-expanded="true"] .block__info {
+  grid-template-rows: 1fr;
+}
+
+.block__info-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.block__tag {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.block__desc {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.block__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Block sides (the thickness) ---------- */
+
+.block__side {
+  position: absolute;
+  display: block;
+  background: var(--c-dark);
+  border: 2px solid var(--pg-line);
+  backface-visibility: hidden;
+}
+
+.block__side--right {
+  top: 0;
+  left: 100%;
+  width: var(--pg-depth);
+  height: 100%;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+}
+
+.block__side--left {
+  top: 0;
+  right: 100%;
+  width: var(--pg-depth);
+  height: 100%;
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+}
+
+.block__side--bottom {
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: var(--pg-depth);
+  transform-origin: center top;
+  transform: rotateX(-90deg);
+}
+
+.block__side--top {
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: var(--pg-depth);
+  transform-origin: center bottom;
+  transform: rotateX(90deg);
+}
+
+/* ---------- Utilities ---------- */
+
+.playground .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Responsive: flatten the 3D on small screens ---------- */
+
+@media (max-width: 960px) {
+  .playground__board {
+    grid-template-columns: repeat(2, 1fr);
+    --pg-tilt-x: 8deg;
+    --pg-tilt-y: -10deg;
+  }
+}
+
+@media (max-width: 640px) {
+  .playground {
+    --pg-depth: 10px;
+    --pg-lift: 0px;
+  }
+
+  .playground__stage {
+    perspective: none;
+  }
+
+  .playground__board {
+    grid-template-columns: 1fr;
+    transform: none;
+    gap: 32px;
+  }
+
+  .block {
+    aspect-ratio: auto;
+    min-height: 300px;
+    box-shadow: 6px 6px 0 var(--c-dark), 6px 6px 0 2px var(--pg-line);
+  }
+
+  .block__side {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playground__board,
+  .block,
+  .block__info,
+  .block__toggle svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,27 @@
+.about-profile { padding: clamp(56px, 7vw, 100px) clamp(20px, 6vw, 96px); color: #111113; background: #e6e8e6; }
+.about-profile__inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: center; gap: clamp(40px, 8vw, 110px); max-width: 1200px; margin: 0 auto; }
+.about-profile__eyebrow { margin: 0 0 24px; color: #55565a; font-size: 10px; font-weight: 500; letter-spacing: .15em; text-transform: uppercase; }
+.about-profile h2 { margin: 0 0 30px; font-size: clamp(36px, 6.8vw, 96px); line-height: 1.08; letter-spacing: -.045em; font-weight: 600; white-space: nowrap; }
+.about-profile h2 em { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+.about-profile__body { display: grid; gap: 16px; max-width: 52ch; }
+.about-profile__body p { margin: 0; font-size: 14px; line-height: 1.8; color: #4a4b4f; }
+.about-profile__body strong { color: #111113; font-weight: 500; }
+.about-profile__portrait { position: relative; width: 100%; max-width: 380px; margin: 0; justify-self: end; }
+.about-profile__frame { position: relative; padding: 8px; background: #171719; border: 1px solid #171719; box-shadow: 12px 12px 0 #17171920; }
+.about-profile__frame img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.about-profile__portrait figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 24px; padding-top: 12px; border-top: 1px solid #1717193d; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: #55565a; }
+.about-profile__stickers { position: absolute; z-index: 3; inset: 0 0 46px; pointer-events: none; }
+.about-profile__sticker { pointer-events: auto; width: clamp(80px, 10vw, 130px); }
+.about-profile__sticker > svg { position: absolute; }
+.about-profile__sticker .sticker-image, .about-profile__sticker .flap-image { width: clamp(80px, 10vw, 130px); }
+.about-profile__sticker--ecuador { right: -3%; top: -5%; }
+.about-profile__sticker--canada { left: -7%; top: 66%; }
+.about-profile__sticker--ball { right: -4%; top: 76%; }
+@media (max-width: 750px) {
+  .about-profile__inner { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .about-profile h2 { font-size: clamp(32px, 10.4vw, 68px); }
+  .about-profile__portrait { justify-self: start; max-width: 330px; width: calc(100% - 12px); }
+  .about-profile__sticker--canada { left: 0; }
+  .about-profile__sticker--ecuador, .about-profile__sticker--ball { right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .about-profile__frame img { transition: none; } }
